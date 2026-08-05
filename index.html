@@ -1,0 +1,645 @@
+<style>
+  :root {
+    --flex-red: #E60000;
+    --flex-dark-blue: #022A3A;
+    --flex-cyan: #4ACCD4;
+    --flex-light-gray: #D0D2D3;
+    --flex-dark-gray: #252729;
+    --flex-mid-gray: #6B7280;
+    --flex-bg-subtle: #F4F5F6;
+  }
+  #sbi-app {
+    font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--flex-dark-gray);
+    background: #FFFFFF;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  #sbi-app .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  #sbi-app .brand-logo {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--flex-red);
+    letter-spacing: -0.3px;
+  }
+  #sbi-app .brand-tag {
+    font-size: 11px;
+    color: var(--flex-mid-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  #sbi-app h1 {
+    font-weight: 800;
+    color: var(--flex-dark-blue);
+    font-size: 22px;
+    margin: 4px 0 2px;
+  }
+  #sbi-app .subtitle {
+    font-size: 13px;
+    color: var(--flex-mid-gray);
+    margin-bottom: 18px;
+  }
+  #sbi-app .step-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--flex-red);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    margin-top: 20px;
+  }
+  #sbi-app .tab-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  #sbi-app .tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 8px;
+    border: 2px solid var(--flex-light-gray);
+    background: var(--flex-bg-subtle);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--flex-dark-gray);
+    transition: all 0.15s ease;
+  }
+  #sbi-app .tab.active {
+    border-color: var(--flex-dark-blue);
+    background: var(--flex-dark-blue);
+    color: #fff;
+  }
+  #sbi-app .scenario-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #sbi-app .scenario-card {
+    border: 2px solid var(--flex-light-gray);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 12.5px;
+    line-height: 1.4;
+    transition: all 0.15s ease;
+  }
+  #sbi-app .scenario-card.active {
+    border-color: var(--flex-cyan);
+    background: #EEFCFD;
+  }
+  #sbi-app .scenario-card strong { color: var(--flex-dark-blue); }
+  #sbi-app .type-row {
+    display: flex;
+    gap: 8px;
+  }
+  #sbi-app .type-pill {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 20px;
+    border: 2px solid var(--flex-light-gray);
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  #sbi-app .type-pill.active.pos { border-color: var(--flex-cyan); background: #EEFCFD; color: #0d7c83; }
+  #sbi-app .type-pill.active.neg { border-color: var(--flex-red); background: #FDE8E8; color: var(--flex-red); }
+  #sbi-app .field-block { margin-bottom: 12px; }
+  #sbi-app .field-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--flex-dark-blue);
+    margin-bottom: 4px;
+  }
+  #sbi-app .field-hint {
+    font-size: 11px;
+    color: var(--flex-mid-gray);
+    margin-bottom: 6px;
+  }
+  #sbi-app textarea {
+    width: 100%;
+    border: 1.5px solid var(--flex-light-gray);
+    border-radius: 8px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 54px;
+    box-sizing: border-box;
+    color: var(--flex-dark-gray);
+  }
+  #sbi-app textarea:focus { outline: none; border-color: var(--flex-dark-blue); }
+  #sbi-app .analyze-btn {
+    width: 100%;
+    background: var(--flex-red);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.15s ease;
+  }
+  #sbi-app .analyze-btn:hover { background: #c20000; }
+  #sbi-app .analyze-btn:disabled { background: var(--flex-mid-gray); cursor: not-allowed; }
+  #sbi-app .loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: var(--flex-mid-gray);
+  }
+  #sbi-app .loading.show { display: block; }
+  #sbi-app .spinner {
+    width: 22px; height: 22px;
+    border: 3px solid var(--flex-light-gray);
+    border-top-color: var(--flex-red);
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    animation: sbispin 0.8s linear infinite;
+  }
+  @keyframes sbispin { to { transform: rotate(360deg); } }
+  #sbi-app .results { display: none; margin-top: 18px; }
+  #sbi-app .results.show { display: block; }
+  #sbi-app .result-card {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--flex-light-gray);
+    background: var(--flex-bg-subtle);
+  }
+  #sbi-app .result-card.strong { border-left-color: var(--flex-cyan); background: #EEFCFD; }
+  #sbi-app .result-card.weak { border-left-color: var(--flex-red); background: #FDE8E8; }
+  #sbi-app .result-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--flex-dark-blue);
+    margin-bottom: 4px;
+  }
+  #sbi-app .result-body { font-size: 12.5px; line-height: 1.5; color: var(--flex-dark-gray); }
+  #sbi-app .rewrite-box {
+    background: var(--flex-dark-blue);
+    color: #fff;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  #sbi-app .rewrite-box .rw-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--flex-cyan);
+    margin-bottom: 6px;
+  }
+  #sbi-app .tip-box {
+    background: #fffbe6;
+    border-left: 4px solid #f0a500;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #6b5300;
+  }
+  #sbi-app .error-box {
+    background: #FDE8E8;
+    color: var(--flex-red);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12.5px;
+    margin-top: 10px;
+    display: none;
+  }
+  #sbi-app .error-box.show { display: block; }
+  #sbi-app .retry-btn {
+    background: none;
+    border: 1.5px solid var(--flex-dark-blue);
+    color: var(--flex-dark-blue);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+</style>
+
+<div id="sbi-app">
+  <div class="brand">
+    <span class="brand-logo">flexibility</span>
+    <span class="brand-tag">Demo · Práctica de feedback</span>
+  </div>
+  <h1>Practicá tu feedback antes de darlo</h1>
+  <div class="subtitle">Escribí un feedback real usando Situación · Comportamiento · Impacto. Te ayudamos a ver qué está claro y qué te falta afinar — antes de que lo mandes.</div>
+
+  <div class="step-label">1 · ¿Desde qué rol vas a dar el feedback?</div>
+  <div class="tab-row" id="profileTabs">
+    <div class="tab active" data-profile="colaborador">🙋 Colaborador<br><span style="font-weight:400;font-size:11px;">Feedback de pares (F2)</span></div>
+    <div class="tab" data-profile="lider">🧭 Líder<br><span style="font-weight:400;font-size:11px;">Feedback de competencias / equipo</span></div>
+  </div>
+
+  <div class="step-label">2 · Elegí una situación para ensayar</div>
+  <div class="subtitle" style="margin-bottom:10px;">Podés practicar con uno de estos casos de ejemplo, o elegir "Mi propia situación" y escribir sobre algo real que te haya pasado. Tocá una tarjeta para elegirla.</div>
+  <div class="scenario-grid" id="scenarioGrid"></div>
+
+  <div class="step-label">3 · ¿Qué tipo de feedback es?</div>
+  <div class="type-row" id="typeRow">
+    <div class="type-pill pos active" data-type="positivo">✔ Momento positivo</div>
+    <div class="type-pill neg" data-type="mejora">▲ Oportunidad de mejora</div>
+  </div>
+
+  <div class="step-label" id="step4Label">4 · Escribilo con la estructura SBI</div>
+
+  <div id="structuredFields">
+    <div class="field-block">
+      <div class="field-title">Situación</div>
+      <div class="field-hint">¿Cuándo y dónde pasó? (ej: "en el sprint review del 12 de mayo")</div>
+      <textarea id="fSituacion" placeholder="Escribí el contexto concreto..."></textarea>
+    </div>
+
+    <div class="field-block">
+      <div class="field-title">Comportamiento</div>
+      <div class="field-hint">¿Qué hizo o dijo, en concreto? Evitá etiquetas de personalidad.</div>
+      <textarea id="fComportamiento" placeholder="Describí lo que hizo o dijo..."></textarea>
+    </div>
+
+    <div class="field-block">
+      <div class="field-title">Impacto</div>
+      <div class="field-hint">¿Qué generó eso en el equipo, cliente o resultado?</div>
+      <textarea id="fImpacto" placeholder="Explicá el efecto concreto..."></textarea>
+    </div>
+  </div>
+
+  <div id="paragraphField" style="display:none;">
+    <div class="field-block">
+      <div class="field-title">Tu feedback</div>
+      <div class="field-hint">Editalo como quieras — es texto corrido, no hace falta separarlo por partes.</div>
+      <textarea id="fParrafo" style="min-height:110px;" placeholder="Escribí tu feedback..."></textarea>
+    </div>
+  </div>
+
+  <button class="analyze-btn" id="analyzeBtn">Revisar mi feedback</button>
+
+  <div class="loading" id="loadingBox">
+    <div class="spinner"></div>
+    Viendo qué está claro y qué se puede afinar...
+  </div>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <div class="results" id="resultsBox"></div>
+</div>
+
+<script>
+(function() {
+  const SCENARIOS = {
+    colaborador: [
+      {
+        id: 'c1',
+        title: 'Sprint review sin ofrecer ayuda',
+        desc: 'Tu par explica bien sus bloqueos en los sprint reviews, pero nunca se ofrece a ayudar a otros que están trabados con algo similar.'
+      },
+      {
+        id: 'c2',
+        title: 'Rápido en Slack, entregables con errores',
+        desc: 'En un proyecto de cliente, tu par responde rápido por Slack, pero sus entregables suelen llegar con errores que otros terminan corrigiendo.'
+      },
+      {
+        id: 'c3',
+        title: 'Siempre la misma solución',
+        desc: 'En las reuniones de equipo, tu par propone siempre el mismo tipo de solución y no parece animarse a probar enfoques nuevos.'
+      },
+      {
+        id: 'custom',
+        title: '✍️ Mi propia situación',
+        desc: 'Preferís escribir sobre algo que te pasó a vos de verdad, en vez de usar uno de estos ejemplos.'
+      }
+    ],
+    lider: [
+      {
+        id: 'l1',
+        title: 'Cumple tiempos, no comunica bloqueos',
+        desc: 'Un colaborador junior de tu equipo cumple los tiempos de entrega, pero nunca avisa cuando algo no le cierra hasta que ya es tarde.'
+      },
+      {
+        id: 'l2',
+        title: 'Cliente reporta falta de autonomía',
+        desc: 'Un semi-senior en Staff Aug recibió comentarios del cliente sobre falta de autonomía: consulta decisiones que podría resolver solo.'
+      },
+      {
+        id: 'l3',
+        title: 'Resolvió un bloqueo crítico bajo presión',
+        desc: 'Alguien de tu equipo interno destrabó un problema crítico de producción sin escalarlo innecesariamente, bajo mucha presión de tiempo.'
+      },
+      {
+        id: 'custom',
+        title: '✍️ Mi propia situación',
+        desc: 'Preferís escribir sobre algo que te pasó de verdad con tu equipo, en vez de usar uno de estos ejemplos.'
+      }
+    ]
+  };
+
+  let state = {
+    profile: 'colaborador',
+    scenarioId: SCENARIOS.colaborador[0].id,
+    type: 'positivo',
+    attempt: 0,
+    prevVerdicts: null,
+    mode: 'fields',
+    prevSubmittedText: null,
+    prevReescritura: null
+  };
+
+  const scenarioGrid = document.getElementById('scenarioGrid');
+  const profileTabs = document.getElementById('profileTabs');
+  const typeRow = document.getElementById('typeRow');
+  const analyzeBtn = document.getElementById('analyzeBtn');
+  const loadingBox = document.getElementById('loadingBox');
+  const resultsBox = document.getElementById('resultsBox');
+  const errorBox = document.getElementById('errorBox');
+
+  function switchToFieldsMode() {
+    state.mode = 'fields';
+    document.getElementById('structuredFields').style.display = '';
+    document.getElementById('paragraphField').style.display = 'none';
+    document.getElementById('step4Label').textContent = '4 · Escribilo con la estructura SBI';
+    document.getElementById('fSituacion').value = '';
+    document.getElementById('fComportamiento').value = '';
+    document.getElementById('fImpacto').value = '';
+  }
+
+  function resetAttempts() {
+    state.attempt = 0;
+    state.prevVerdicts = null;
+    state.prevSubmittedText = null;
+    state.prevReescritura = null;
+    resultsBox.classList.remove('show');
+    resultsBox.innerHTML = '';
+    errorBox.classList.remove('show');
+    analyzeBtn.textContent = 'Revisar mi feedback';
+    switchToFieldsMode();
+  }
+
+  function renderScenarios() {
+    const list = SCENARIOS[state.profile];
+    scenarioGrid.innerHTML = '';
+    list.forEach(s => {
+      const card = document.createElement('div');
+      card.className = `scenario-card${s.id === state.scenarioId ? ' active' : ''}`;
+      card.dataset.id = s.id;
+      card.innerHTML = `<strong>${s.title}</strong><br>${s.desc}`;
+      card.addEventListener('click', () => {
+        state.scenarioId = s.id;
+        resetAttempts();
+        renderScenarios();
+      });
+      scenarioGrid.appendChild(card);
+    });
+  }
+
+  profileTabs.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      profileTabs.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.profile = tab.dataset.profile;
+      state.scenarioId = SCENARIOS[state.profile][0].id;
+      resetAttempts();
+      renderScenarios();
+    });
+  });
+
+  typeRow.querySelectorAll('.type-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      typeRow.querySelectorAll('.type-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      state.type = pill.dataset.type;
+      resetAttempts();
+    });
+  });
+
+  renderScenarios();
+
+  function getScenario() {
+    return SCENARIOS[state.profile].find(s => s.id === state.scenarioId);
+  }
+
+  function buildPrompt(mode, payload) {
+    const scenario = getScenario();
+    const tipoLabel = state.type === 'positivo' ? 'Momento positivo' : 'Oportunidad de mejora';
+    const esReintento = state.attempt > 0;
+
+    const inputLines = (mode === 'fields')
+      ? [
+          'El usuario escribió lo siguiente, dividido en tres campos:',
+          `Situación: ${payload.situacion || '(vacío)'}`,
+          `Comportamiento: ${payload.comportamiento || '(vacío)'}`,
+          `Impacto: ${payload.impacto || '(vacío)'}`
+        ]
+      : [
+          'El usuario escribió el siguiente feedback como texto corrido, sin dividirlo en partes:',
+          `"${payload.texto || '(vacío)'}"`
+        ];
+
+    return [
+      'Actuás como un especialista senior en feedback constructivo, con años de experiencia acompañando a líderes y equipos en conversaciones difíciles. Tu forma de dar devoluciones tiene estas características, SIEMPRE:',
+      '- Empática: reconocés el esfuerzo de quien escribió, nunca sonás frío ni como un corrector automático.',
+      '- Clara: no diluís ni escondés lo que falta mejorar detrás de rodeos. Decís las cosas con precisión.',
+      '- Orientada a la mejora: no te quedás en señalar el problema, siempre apuntás hacia adelante — qué hacer con eso.',
+      '- Cercana: hablás como una persona, en un tono natural (vos, no "usted"), no como un documento corporativo.',
+      '- Que aporta valor real: cada comentario tiene que dejarle a la persona algo concreto que pueda usar, no una frase genérica de relleno.',
+      '',
+      'La empresa usa un modelo de feedback con tres componentes: Situación, Comportamiento, Impacto (SBI).',
+      '',
+      'Reglas del modelo:',
+      '- Situación: debe tener contexto concreto (cuándo/dónde), no debe ser vago o genérico.',
+      '- Comportamiento: debe describir algo observable que la persona hizo o dijo. NO debe ser una etiqueta de personalidad o un juicio de valor (ej: "es poco colaborativo" es una etiqueta, no un comportamiento observable).',
+      '- Impacto: debe explicar el efecto concreto en el equipo, cliente o resultado. No debe quedarse en una opinión sin consecuencia.',
+      '',
+      `Rol de quien practica: ${state.profile === 'colaborador' ? 'colaborador dando feedback de pares' : 'líder dando feedback de competencias a su equipo'}.`,
+      `Tipo de feedback: ${tipoLabel}.`,
+      (scenario.id === 'custom')
+        ? 'La persona eligió NO usar un escenario de ejemplo: va a escribir sobre una situación real propia. Evaluá el feedback únicamente en base a lo que escribió, sin asumir ningún contexto que no esté en su texto.'
+        : `Escenario de ejemplo ofrecido como inspiración: ${scenario.title} — ${scenario.desc}. Este escenario es solo un punto de partida orientativo: si lo que la persona escribió se aparta de él o cuenta algo distinto, evaluá siempre en base a lo que realmente escribió, no en base al ejemplo.`,
+      esReintento ? 'Este es un reintento: la persona ya recibió una revisión anterior y ajustó su texto. Reconocé si mejoró respecto de un intento anterior típico, sin asumir detalles que no tenés.' : '',
+      (esReintento && state.prevSubmittedText)
+        ? `En tu revisión anterior evaluaste este texto: "${state.prevSubmittedText}" y tu propia reescritura sugerida fue: "${state.prevReescritura || ''}". Si alguna parte del texto actual quedó igual o muy similar a lo que ya evaluaste o a lo que vos mismo sugeriste, mantené un veredicto consistente con esa evaluación anterior para esa parte — no le cambies el dictamen a la persona sobre algo que no modificó, salvo que tengas una razón objetiva y nueva para hacerlo.`
+        : '',
+      '',
+      inputLines.join('\n'),
+      '',
+      (mode === 'fields')
+        ? 'Evaluá cada uno de los tres campos por separado.'
+        : 'El texto no está dividido en partes explícitas: identificá vos internamente dónde está (o falta) la situación, el comportamiento y el impacto dentro del texto corrido, y evaluá cada componente.',
+      'Para cada componente (situación, comportamiento, impacto), decidí si es "fuerte" o "a_mejorar" y escribí un comentario breve (máximo 2 frases) con la voz descrita arriba: empático, claro, orientado a mejorar, cercano y que aporte algo real — nunca genérico ni robótico.',
+      'Luego escribí una reescritura sugerida COMO UN SOLO PÁRRAFO CONTINUO, con esa misma voz cercana y humana — algo que la persona pueda leer o decir tal cual en la conversación, no un texto acartonado. Mejorá lo débil pero mantené la intención original del usuario.',
+      (state.type === 'mejora')
+        ? 'Ese mismo párrafo tiene que cerrar de forma natural con un próximo paso concreto y accionable propuesto para resolverlo entre los dos (qué probar, con qué frecuencia revisarlo, o qué señal buscar para saber si mejoró) — integrado como parte del texto, no como una sección aparte. Nada de frases genéricas tipo "seguí mejorando".'
+        : 'Ese mismo párrafo tiene que cerrar de forma natural sugiriendo cómo sostener o reforzar ese comportamiento a futuro (ej: pedirle que lo comparta con el equipo, o replicarlo en otro contexto) — integrado como parte del texto, no como una sección aparte.',
+      'Por último, dame un tip breve (1 frase) sobre cómo entregar esta conversación en persona (esto es aparte, para quien practica, no para leer en la conversación).',
+      '',
+      'Respondé ÚNICAMENTE con un objeto JSON válido, sin texto adicional, sin markdown, con esta forma exacta:',
+      '{"situacion":{"verdict":"fuerte|a_mejorar","comentario":"..."},"comportamiento":{"verdict":"fuerte|a_mejorar","comentario":"..."},"impacto":{"verdict":"fuerte|a_mejorar","comentario":"..."},"reescritura":"...","tip":"..."}'
+    ].filter(Boolean).join('\n');
+  }
+
+  function verdictLabel(v) {
+    return v === 'fuerte' ? '✅ Está claro' : '⚠️ Se puede afinar';
+  }
+
+  function deltaLabel(prevVerdict, currVerdict) {
+    if (!prevVerdict || prevVerdict === currVerdict) return '';
+    if (prevVerdict === 'a_mejorar' && currVerdict === 'fuerte') {
+      return '<span style="color:#0d7c83;font-weight:700;"> · 🔼 Mejoraste este punto</span>';
+    }
+    if (prevVerdict === 'fuerte' && currVerdict === 'a_mejorar') {
+      return '<span style="color:var(--flex-red);font-weight:700;"> · 🔽 Esto se debilitó respecto al intento anterior</span>';
+    }
+    return '';
+  }
+
+  function renderResults(data) {
+    resultsBox.innerHTML = '';
+    const fields = [
+      { key: 'situacion', label: 'Situación' },
+      { key: 'comportamiento', label: 'Comportamiento' },
+      { key: 'impacto', label: 'Impacto' }
+    ];
+    const prev = state.prevVerdicts;
+    fields.forEach(f => {
+      const d = data[f.key];
+      if (!d) return;
+      const card = document.createElement('div');
+      card.className = `result-card ${d.verdict === 'fuerte' ? 'strong' : 'weak'}`;
+      const delta = prev ? deltaLabel(prev[f.key], d.verdict) : '';
+      card.innerHTML = `<div class="result-head">${f.label} — ${verdictLabel(d.verdict)}${delta}</div>` +
+        `<div class="result-body">${d.comentario}</div>`;
+      resultsBox.appendChild(card);
+    });
+
+    const rw = document.createElement('div');
+    rw.className = 'rewrite-box';
+    const rwText = data.reescritura || '';
+    rw.innerHTML = '<div class="rw-label">✍️ Reescritura sugerida</div>' +
+      `<div style="margin-bottom:10px;">${rwText}</div>` +
+      '<button class="retry-btn" id="useRewriteBtn" style="border-color:#fff;color:#fff;">Usar esta reescritura y seguir puliéndola</button>';
+    resultsBox.appendChild(rw);
+
+    const tip = document.createElement('div');
+    tip.className = 'tip-box';
+    tip.innerHTML = `💬 <strong>Para la conversación:</strong> ${data.tip}`;
+    resultsBox.appendChild(tip);
+
+    resultsBox.classList.add('show');
+
+    document.getElementById('useRewriteBtn').addEventListener('click', () => {
+      state.mode = 'paragraph';
+      document.getElementById('structuredFields').style.display = 'none';
+      document.getElementById('paragraphField').style.display = '';
+      document.getElementById('step4Label').textContent = '4 · Ajustá tu feedback';
+      document.getElementById('fParrafo').value = rwText;
+      document.getElementById('fParrafo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    state.prevVerdicts = {
+      situacion: data.situacion ? data.situacion.verdict : null,
+      comportamiento: data.comportamiento ? data.comportamiento.verdict : null,
+      impacto: data.impacto ? data.impacto.verdict : null
+    };
+    state.attempt += 1;
+    analyzeBtn.textContent = `Revisar de nuevo (intento ${state.attempt + 1})`;
+  }
+
+  analyzeBtn.addEventListener('click', async () => {
+    errorBox.classList.remove('show');
+    errorBox.innerHTML = '';
+
+    let promptPayload;
+    if (state.mode === 'fields') {
+      const situacion = document.getElementById('fSituacion').value.trim();
+      const comportamiento = document.getElementById('fComportamiento').value.trim();
+      const impacto = document.getElementById('fImpacto').value.trim();
+      if (!situacion || !comportamiento || !impacto) {
+        errorBox.innerHTML = 'Completá los tres campos (Situación, Comportamiento e Impacto) antes de revisar.';
+        errorBox.classList.add('show');
+        return;
+      }
+      promptPayload = { mode: 'fields', situacion, comportamiento, impacto };
+    } else {
+      const texto = document.getElementById('fParrafo').value.trim();
+      if (!texto) {
+        errorBox.innerHTML = 'Escribí tu feedback antes de revisar.';
+        errorBox.classList.add('show');
+        return;
+      }
+      promptPayload = { mode: 'paragraph', texto };
+    }
+
+    analyzeBtn.disabled = true;
+    loadingBox.classList.add('show');
+    resultsBox.classList.remove('show');
+    resultsBox.innerHTML = '';
+
+    try {
+      const prompt = buildPrompt(promptPayload.mode, promptPayload);
+
+      // Petición al endpoint serverless de Netlify
+      const response = await fetch('/.netlify/functions/analizar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: prompt })
+      });
+
+      const resData = await response.json();
+
+      if (!response.ok) {
+        throw new Error(resData.error || resData.detail || `Error en servidor (${response.status})`);
+      }
+
+      // Leemos directamente resData.text que retorna la función serverless
+      const parsed = JSON.parse(resData.text);
+
+      state.prevSubmittedText = (promptPayload.mode === 'fields')
+        ? `Situación: ${promptPayload.situacion} | Comportamiento: ${promptPayload.comportamiento} | Impacto: ${promptPayload.impacto}`
+        : promptPayload.texto;
+
+      state.prevReescritura = parsed.reescritura || null;
+
+      renderResults(parsed);
+
+    } catch (err) {
+      console.error('Error revisando feedback:', err);
+      const detail = (err && err.message) ? err.message : 'Error desconocido';
+
+      errorBox.innerHTML =
+        'No pudimos revisar tu feedback en este intento.' +
+        `<br><span style="font-size:11px;color:var(--flex-mid-gray);">Detalle: ${detail}</span>` +
+        '<br><button class="retry-btn" id="retryBtn">Reintentar</button>';
+
+      errorBox.classList.add('show');
+
+      document.getElementById('retryBtn').addEventListener('click', () => {
+        analyzeBtn.click();
+      });
+
+    } finally {
+      analyzeBtn.disabled = false;
+      loadingBox.classList.remove('show');
+    }
+  });
+})();
+</script>
